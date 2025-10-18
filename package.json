@@ -1,0 +1,32 @@
+{
+  "name": "mcp-gmail-local",
+  "version": "1.0.0",
+  "description": "Local MCP server for Gmail API integration",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js",
+    "cli": "node mcp-cli.js",
+    "mcp:list": "node mcp-cli.js list --config mcp.local.json",
+    "mcp:fetch3": "node mcp-cli.js run fetchGmail --count 3 --config mcp.local.json"
+  },
+  "keywords": [],
+  "author": "Jussi Nurminen",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "googleapis": "^164.0.0",
+    "open": "^10.2.0"
+  },
+  "devDependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jussinurminen/mcp-gmail-local.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jussinurminen/mcp-gmail-local/issues"
+  },
+  "homepage": "https://github.com/jussinurminen/mcp-gmail-local#readme"
+}

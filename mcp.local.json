@@ -1,0 +1,16 @@
+{
+  "name": "gmail-local",
+  "base_url": "http://localhost:3000",
+  "tools": [
+    {
+      "name": "fetchGmail",
+      "method": "GET",
+      "path": "/tools/fetchGmail",
+      "description": "Fetch latest Gmail messages from the Primary inbox.",
+      "params": {
+        "count": { "type": "integer", "default": 3, "description": "Number of messages (max 20)" },
+        "q": { "type": "string", "default": "in:inbox category:primary", "description": "Gmail search query" }
+      }
+    }
+  ]
+}

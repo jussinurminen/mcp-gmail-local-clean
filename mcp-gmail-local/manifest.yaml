@@ -1,0 +1,40 @@
+schema_version: v1
+name: gmail-local
+description: Local MCP connector for Gmail API (read-only)
+entrypoint:
+  command: node
+  args: [server.js]
+  working_dir: .
+env:
+  PORT: 3000
+  GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
+  GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET}
+  GOOGLE_REDIRECT_URI: http://localhost:3000/oauth2callback
+tools:
+  - name: fetchGmail
+    description: Fetch latest Gmail messages from Primary inbox.
+    input_schema:
+      type: object
+      properties:
+        count:
+          type: integer
+          default: 3
+          description: Number of messages to fetch (max 20)
+        q:
+          type: string
+          default: "in:inbox category:primary"
+          description: Gmail search query
+    output_schema:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              subject:
+                type: string
+              from:
+                type: string
+              date:
+                type: string

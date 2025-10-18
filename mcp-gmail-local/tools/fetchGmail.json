@@ -1,0 +1,16 @@
+{
+  "name": "fetchGmail",
+  "endpoint": "http://localhost:3000/tools/fetchGmail",
+  "method": "GET",
+  "params": {
+    "count": {
+      "type": "integer",
+      "default": 3
+    },
+    "q": {
+      "type": "string",
+      "default": "in:inbox category:primary"
+    }
+  },
+  "description": "Fetch recent Gmail messages from the user's inbox."
+}
